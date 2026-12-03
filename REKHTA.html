@@ -310,56 +310,8 @@ button:focus,select:focus,input:focus,[tabindex]:focus{
 </style>
 
 
-<style id="rk-picture-trace-style">
-#rkPictureTraceOverlay{position:fixed;inset:0;z-index:10000060;background:rgba(15,25,36,.58);display:none;align-items:center;justify-content:center;padding:16px;font-family:Segoe UI,Arial,sans-serif}
-#rkPictureTraceOverlay.show{display:flex}
-#rkPictureTraceBox{width:min(980px,96vw);max-height:94vh;overflow:auto;background:#f6f8fb;border:1px solid #aebdcb;border-radius:14px;box-shadow:0 25px 80px rgba(0,0,0,.38)}
-.rk-tr-head{display:flex;align-items:center;justify-content:space-between;padding:12px 15px;background:#e6edf4;border-bottom:1px solid #c5d1dc;position:sticky;top:0;z-index:2}
-.rk-tr-head h3{margin:0;color:#263c52;font-size:17px}.rk-tr-head small{display:block;color:#65788b;margin-top:2px}
-.rk-tr-head button,.rk-tr-actions button,.rk-tr-controls button{border:1px solid #adbac7;background:white;border-radius:7px;padding:8px 11px;cursor:pointer;font-weight:600}
-.rk-tr-body{padding:13px}.rk-tr-controls{display:grid;grid-template-columns:1.3fr 1fr 1fr auto;gap:10px;align-items:end;margin-bottom:12px}
-.rk-tr-controls label{font-size:11px;font-weight:700;color:#4e6275;display:flex;flex-direction:column;gap:4px}
-.rk-tr-controls input[type=range]{width:100%}
-.rk-tr-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.rk-tr-pane{background:white;border:1px solid #d1dae3;border-radius:9px;overflow:auto;min-height:330px}
-.rk-tr-pane b{display:block;padding:6px 9px;background:#edf2f6;border-bottom:1px solid #d1dae3;font-size:12px}
-.rk-tr-pane canvas{display:block;max-width:100%;height:auto;margin:auto;background:white}
-.rk-tr-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:12px;flex-wrap:wrap}.rk-tr-actions .primary{background:#295d8f;color:#fff;border-color:#295d8f}
-.rk-tr-note{font-size:11px;color:#65778a;margin-top:8px}
-@media(max-width:760px){.rk-tr-controls{grid-template-columns:1fr 1fr}.rk-tr-grid{grid-template-columns:1fr}}
-@media print{#rkPictureTraceOverlay{display:none!important}}
-</style>
-
 </head>
 <body>
-<div id="rkPictureTraceOverlay" aria-hidden="true">
-  <div id="rkPictureTraceBox" role="dialog" aria-modal="true" aria-labelledby="rkPictureTraceTitle">
-    <div class="rk-tr-head">
-      <div><h3 id="rkPictureTraceTitle">Picture Trace → Outline / SVG</h3><small>Offline • Selected Picture or File • CorelDRAW</small></div>
-      <button type="button" onclick="rkClosePictureTrace()">✕ Close</button>
-    </div>
-    <div class="rk-tr-body">
-      <div class="rk-tr-controls">
-        <label>Choose another image<input id="rkPictureTraceFile" type="file" accept="image/png,image/jpeg,image/webp,image/bmp"></label>
-        <label>Threshold <span id="rkPictureTraceThresholdValue">170</span><input id="rkPictureTraceThreshold" type="range" min="20" max="245" value="170"></label>
-        <label>Detail<select id="rkPictureTraceMax"><option value="600">Normal</option><option value="900" selected>High</option><option value="1200">Very High</option></select></label>
-        <button type="button" onclick="rkTraceUseSelected()">Use Selected Picture</button>
-      </div>
-      <div class="rk-tr-grid">
-        <div class="rk-tr-pane"><b>Original</b><canvas id="rkPictureTraceOriginal"></canvas></div>
-        <div class="rk-tr-pane"><b>Trace Preview</b><canvas id="rkPictureTracePreview"></canvas></div>
-      </div>
-      <div class="rk-tr-note">Black areas vector paths में export होंगी. Urdu artwork, logo और line-art पर best result मिलेगा.</div>
-      <div class="rk-tr-actions">
-        <button type="button" onclick="rkPictureTracePreview()">Refresh Preview</button>
-        <button type="button" class="primary" onclick="rkExportPictureTraceSVG()">Export SVG Outline → CorelDRAW</button>
-      </div>
-    </div>
-  </div>
-</div>
-
-
-
 <div id="rkExitOverlay" aria-hidden="true">
   <div class="rk-exit-box">
     <h3>Save changes before exit?</h3>
@@ -595,7 +547,7 @@ button:focus,select:focus,input:focus,[tabindex]:focus{
       <button onclick="designAlign('right')">Align Right</button>
       <button onclick="duplicateDesignElement()">Duplicate Element</button>
       <button onclick="deleteDesignElement()">Delete Element</button>
-      <button onclick="rkOpenPictureTrace()">Trace Selected Picture → SVG</button>
+
       <button onclick="exportAsPicture()">Export Design PNG</button>
       <button onclick="saveDesignTemplate()">Save Design as Template</button>
     </div></div>
@@ -604,7 +556,7 @@ button:focus,select:focus,input:focus,[tabindex]:focus{
       <button onclick="countWords()">Word Count</button><button onclick="cleanText()">Clean Text</button>
       <button onclick="toggleDirection()">Toggle RTL / LTR</button>
       <div class="sep"></div><button onclick="textAsPicture()">Export As Picture <span class="menu-shortcut">Ctrl+Shift+P</span></button><button onclick="textAsSvgCurves()">Text as SVG Curves <span class="menu-shortcut">CorelDRAW</span></button>
-      <button onclick="rkOpenPictureTrace()">Picture Trace → SVG <span class="menu-shortcut">CorelDRAW</span></button>
+
       <button onclick="shortcuts()">Keyboard Shortcuts <span class="menu-shortcut">F1</span></button>
     </div></div>
 
@@ -3222,100 +3174,6 @@ contact:'<h3>Contact / Support</h3><p><b>RK Solution</b><br>Developer: Rafique K
 })();
 </script>
 
-
-<script id="rk-picture-trace-script">
-(function(){
-  'use strict';
-  var img=null, mask=null, tw=0, th=0;
-  function el(id){return document.getElementById(id)}
-  function selectedImage(){
-    var box=(typeof selectedDesign!=='undefined'&&selectedDesign)?selectedDesign:document.querySelector('.design-object.selected');
-    return box&&box.querySelector?box.querySelector('img'):null;
-  }
-  function loadSrc(src){
-    return new Promise(function(ok,no){
-      var im=new Image();
-      im.onload=function(){img=im;ok(im)};
-      im.onerror=function(){no(new Error('Image load failed'))};
-      im.src=src;
-    });
-  }
-  function render(){
-    if(!img)return;
-    var max=parseInt(el('rkPictureTraceMax').value||900,10);
-    var scale=Math.min(1,max/(img.naturalWidth||img.width||1));
-    tw=Math.max(1,Math.round((img.naturalWidth||img.width)*scale));
-    th=Math.max(1,Math.round((img.naturalHeight||img.height)*scale));
-    var a=el('rkPictureTraceOriginal'),b=el('rkPictureTracePreview');
-    a.width=b.width=tw;a.height=b.height=th;
-    var ac=a.getContext('2d',{willReadFrequently:true}),bc=b.getContext('2d');
-    ac.clearRect(0,0,tw,th);ac.drawImage(img,0,0,tw,th);
-    var d=ac.getImageData(0,0,tw,th),t=parseInt(el('rkPictureTraceThreshold').value||170,10);
-    mask=new Uint8Array(tw*th);
-    var out=bc.createImageData(tw,th);
-    for(var i=0,p=0;i<d.data.length;i+=4,p++){
-      var alpha=d.data[i+3]/255,lum=(d.data[i]*.299+d.data[i+1]*.587+d.data[i+2]*.114);
-      var black=alpha>.08 && lum<t;
-      mask[p]=black?1:0;
-      var v=black?0:255;
-      out.data[i]=out.data[i+1]=out.data[i+2]=v;out.data[i+3]=255;
-    }
-    bc.putImageData(out,0,0);
-  }
-  function svg(){
-    if(!mask)return '';
-    var parts=[];
-    for(var y=0;y<th;y++){
-      var x=0;
-      while(x<tw){
-        while(x<tw&&!mask[y*tw+x])x++;
-        if(x>=tw)break;
-        var s=x;
-        while(x<tw&&mask[y*tw+x])x++;
-        var len=x-s;
-        parts.push('M'+s+' '+y+'h'+len+'v1h-'+len+'z');
-      }
-    }
-    return '<svg xmlns="http://www.w3.org/2000/svg" width="'+tw+'" height="'+th+'" viewBox="0 0 '+tw+' '+th+'"><path fill="#000" d="'+parts.join('')+'"/></svg>';
-  }
-  function saveBlob(blob,name){
-    var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;
-    document.body.appendChild(a);a.click();
-    setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1000);
-  }
-  window.rkOpenPictureTrace=function(){
-    var o=el('rkPictureTraceOverlay');if(o){o.classList.add('show');o.setAttribute('aria-hidden','false')}
-    var si=selectedImage();
-    if(si&&si.src)loadSrc(si.src).then(render).catch(function(){});
-  };
-  window.rkClosePictureTrace=function(){var o=el('rkPictureTraceOverlay');if(o){o.classList.remove('show');o.setAttribute('aria-hidden','true')}};
-  window.rkTraceUseSelected=function(){
-    var si=selectedImage();if(!si||!si.src){alert('पहले page पर picture select करें।');return}
-    loadSrc(si.src).then(render).catch(function(){alert('Selected picture trace के लिए load नहीं हुई।')});
-  };
-  window.rkPictureTracePreview=render;
-  window.rkExportPictureTraceSVG=function(){
-    if(!img){alert('पहले picture select करें या image file चुनें।');return}
-    render();var data=svg();
-    saveBlob(new Blob([data],{type:'image/svg+xml;charset=utf-8'}),'REKHTA_Trace_'+Date.now()+'.svg');
-    if(typeof setStatus==='function')setStatus('SVG Outline exported for CorelDRAW');
-  };
-  document.addEventListener('DOMContentLoaded',function(){
-    var f=el('rkPictureTraceFile');
-    if(f)f.addEventListener('change',function(){
-      var file=this.files&&this.files[0];if(!file)return;
-      var r=new FileReader();r.onload=function(){loadSrc(r.result).then(render).catch(function(){alert('Image load नहीं हुई।')})};r.readAsDataURL(file);
-    });
-    var ths=el('rkPictureTraceThreshold'), mx=el('rkPictureTraceMax');
-    if(ths)ths.addEventListener('input',function(){el('rkPictureTraceThresholdValue').textContent=this.value;render()});
-    if(mx)mx.addEventListener('change',render);
-  },{once:true});
-  document.addEventListener('keydown',function(e){
-    var o=el('rkPictureTraceOverlay');
-    if(e.key==='Escape'&&o&&o.classList.contains('show')){e.preventDefault();e.stopImmediatePropagation();rkClosePictureTrace()}
-  },true);
-})();
-</script>
 
 </body>
 </html>
